@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<!-- saved from url=(0075)file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#practica -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relaciones métricas en la circunferencia · Complemento Matemático</title>
+<link rel="stylesheet" href="./index_files/katex.min.css">
+<script defer="" src="./index_files/katex.min.js.descarga"></script>
+<script defer="" src="./index_files/auto-render.min.js.descarga"></script>
+<style>
+:root{
+  --ink:#1b2330;        /* azul tinta casi negro */
+  --paper:#f3efe4;      /* papel cálido */
+  --paper-2:#ece6d6;
+  --line:#cabfa6;       /* trazo lápiz */
+  --gold:#e6b84f;       /* dorado CM */
+  --gold-deep:#b8862a;
+  --arc:#c8781e;        /* arco naranja */
+  --ang:#d23c28;        /* ángulo / abertura rojo */
+  --teal:#1e9682;       /* tangente / acento verde */
+  --slate:#5a6473;
+  --good:#1e9682;
+  --shadow:rgba(27,35,48,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ---------- HERO ---------- */
+header.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(230,184,79,.20), transparent 42%),
+    linear-gradient(160deg,#202a3a 0%, #1b2330 55%, #161d28 100%);
+  color:#f3efe4;padding:46px 0 40px;
+}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.brand-eyebrow{
+  font-family:"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;
+  letter-spacing:.42em;font-size:.62rem;color:var(--gold);font-weight:700;margin:0 0 14px;
+}
+.hero h1{
+  margin:0;font-weight:700;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.04;
+  letter-spacing:-.01em;
+}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.sub{margin:16px 0 0;max-width:46ch;color:#cdd3dd;font-size:1.02rem}
+.hero .prof{margin:18px 0 0;font-size:.84rem;color:#9aa3b2;font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em}
+.medallion{
+  width:118px;height:118px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 38% 32%,#f0d68a,var(--gold) 55%,var(--gold-deep));
+  display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 2px 8px rgba(255,255,255,.4);
+  position:relative;
+}
+.medallion svg{width:78px;height:78px}
+.medallion::after{content:"";position:absolute;inset:7px;border:1.5px solid rgba(27,35,48,.28);border-radius:50%}
+
+/* ---------- INTRO STRIP ---------- */
+.intro{background:var(--paper-2);border-bottom:1px solid var(--line)}
+.intro .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.intro .cell{padding:22px 26px;border-left:1px solid var(--line)}
+.intro .cell:first-child{border-left:none}
+.intro .cell h3{
+  margin:0 0 7px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.66rem;
+  text-transform:uppercase;letter-spacing:.18em;color:var(--gold-deep);font-weight:700;
+}
+.intro .cell p{margin:0;font-size:.92rem;color:#3a4253}
+
+/* ---------- NAV ---------- */
+nav.toc{position:sticky;top:0;z-index:40;background:rgba(243,239,228,.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px}
+nav.toc a{
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:.74rem;letter-spacing:.02em;
+  white-space:nowrap;text-decoration:none;color:var(--slate);padding:7px 13px;border-radius:999px;
+  transition:.18s;font-weight:600;
+}
+nav.toc a:hover{color:var(--ink);background:var(--paper-2)}
+nav.toc a.active{background:var(--ink);color:var(--paper)}
+
+/* ---------- SECTION ---------- */
+.band{padding:40px 0 8px}
+.band-label{
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:.66rem;text-transform:uppercase;
+  letter-spacing:.26em;color:var(--gold-deep);font-weight:700;margin:0 0 4px;
+}
+.band-label .n{color:var(--ang)}
+.band h2{margin:0 0 6px;font-size:1.7rem;font-weight:700;letter-spacing:-.01em}
+.band .lead{margin:0;color:#3a4253;max-width:62ch}
+
+/* ---------- CARD ---------- */
+.card{
+  background:#fbf8ef;border:1px solid var(--line);border-radius:14px;margin:26px 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 10px 26px -18px var(--shadow);
+  overflow:hidden;
+}
+.card-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:0}
+.card-fig{
+  background:
+    linear-gradient(0deg,rgba(202,191,166,.10),rgba(202,191,166,.10)),
+    #fffdf6;
+  border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:18px 16px 14px;position:relative;
+}
+.card-body{padding:22px 24px 24px}
+.card-kicker{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:.64rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold-deep);font-weight:700;
+}
+.card-kicker .dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);
+  display:grid;place-items:center;font-size:.72rem;color:var(--ink);font-weight:700}
+.card-body h3{margin:0 0 8px;font-size:1.22rem;font-weight:700}
+.card-body p{margin:0 0 12px;font-size:.95rem;color:#333b4a}
+.formula{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:9px;
+  padding:11px 14px;margin:12px 0;font-size:1.02rem;text-align:center;
+}
+.readout{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+}
+.chip{
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:.78rem;border-radius:8px;
+  padding:7px 11px;border:1px solid var(--line);background:#fff;display:flex;gap:7px;align-items:center;
+}
+.chip b{font-weight:700;font-variant-numeric:tabular-nums}
+.chip.ok{border-color:var(--good);background:rgba(30,150,130,.08);color:#155}
+.chip .swatch{width:10px;height:10px;border-radius:50%;flex:none}
+
+/* SVG figure */
+.figsvg{width:100%;max-width:330px;touch-action:none;user-select:none;display:block}
+.fig-hint{
+  margin:6px 0 0;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.68rem;
+  color:var(--slate);letter-spacing:.03em;display:flex;align-items:center;gap:6px;
+}
+.fig-hint svg{width:13px;height:13px}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+
+/* control row */
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
+.controls label{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.74rem;color:var(--slate);
+  display:flex;flex-direction:column;gap:4px;min-width:120px}
+.controls input[type=range]{accent-color:var(--gold-deep);width:100%}
+.btn{
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:.74rem;font-weight:600;cursor:pointer;
+  border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;
+  padding:7px 14px;transition:.16s;
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+.note{
+  display:flex;gap:10px;background:rgba(230,184,79,.13);border:1px solid var(--gold);
+  border-radius:9px;padding:11px 13px;margin:14px 0 0;font-size:.86rem;color:#4a3d18;
+}
+.note svg{flex:none;width:17px;height:17px;margin-top:1px;color:var(--gold-deep)}
+
+/* practice */
+.practice{background:var(--ink);color:var(--paper);border-radius:14px;padding:24px 24px 26px;margin:18px 0 30px}
+.practice h3{margin:0 0 4px;font-size:1.2rem}
+.practice p.q{margin:0 0 14px;color:#c3cad6;font-size:.92rem}
+.qbox{background:#222c3c;border:1px solid #3a4658;border-radius:11px;padding:16px 16px 18px}
+.qbox .prompt{font-size:1rem;margin:0 0 12px}
+.qsplit{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.qfig{background:#1a2230;border:1px solid #3a4658;border-radius:10px;padding:8px;display:grid;place-items:center}
+.qfig svg{width:100%;height:auto;max-width:200px;display:block}
+.qmain{min-width:0}
+@media(max-width:620px){.qsplit{grid-template-columns:1fr}.qfig{max-width:240px;margin:0 auto}}
+.qrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qrow input{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.9rem;width:90px;padding:8px 10px;
+  border-radius:8px;border:1px solid #46536a;background:#1a2230;color:var(--paper)}
+.qrow input:focus{outline:2px solid var(--gold)}
+.fb{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.82rem;margin-left:4px}
+.fb.ok{color:#7fe3cf}
+.fb.no{color:#ffb4a8}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.qcount{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.74rem;color:#9aa3b2}
+
+/* footer */
+footer{background:var(--paper-2);border-top:1px solid var(--line);padding:26px 0 36px;margin-top:10px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .cierre{font-size:1.05rem;font-weight:700}
+footer .meta{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.74rem;color:var(--slate)}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .medallion{display:none}
+  .intro .wrap{grid-template-columns:1fr}
+  .intro .cell{border-left:none;border-top:1px solid var(--line)}
+  .intro .cell:first-child{border-top:none}
+  .card-grid{grid-template-columns:1fr}
+  .card-fig{border-right:none;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="brand-eyebrow">Complemento Matemático · Guía interactiva</p>
+      <h1>Relaciones métricas<br>en la <em>circunferencia</em></h1>
+      <p class="sub">Arrastra los puntos. Cada ángulo y cada producto de segmentos se recalcula al instante: las propiedades se ven, no se memorizan.</p>
+      <p class="prof">Prof. Bastiani Calabrano</p>
+    </div>
+    <div class="medallion" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="34" stroke="#1b2330" stroke-width="3"></circle>
+        <circle cx="50" cy="50" r="3" fill="#1b2330"></circle>
+        <line x1="50" y1="50" x2="80" y2="38" stroke="#1b2330" stroke-width="3"></line>
+        <line x1="50" y1="50" x2="68" y2="78" stroke="#1b2330" stroke-width="3"></line>
+        <path d="M50 50 L80 38 A34 34 0 0 1 68 78 Z" fill="rgba(27,35,48,.12)"></path>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="cell"><h3>¿Qué es?</h3><p>El estudio de los <b>ángulos</b> y <b>segmentos</b> que aparecen al trazar cuerdas, secantes y tangentes sobre una circunferencia.</p></div>
+    <div class="cell"><h3>La idea clave</h3><p>Cada ángulo se mide a partir de los <b>arcos</b> que abarca; cada par de rectas, a partir de los <b>productos</b> de los segmentos que corta.</p></div>
+    <div class="cell"><h3>¿Para qué?</h3><p>Para calcular distancias y ángulos inaccesibles en geometría, diseño y construcción, y entender figuras inscritas.</p></div>
+  </div>
+</section>
+
+<nav class="toc" id="toc">
+  <div class="wrap">
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#central" class="active">Central</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#inscrito" class="">Inscrito</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#semi" class="">Semi-inscrito</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#interior" class="">Interior</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#exterior" class="">Exterior</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#cuerdas" class="">Cuerdas</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#secantes" class="">Secantes</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#tangente" class="">Secante-tangente</a>
+    <a href="file:///C:/Users/tanic/Downloads/circunferencia_interactiva_1.html#practica" class="">Práctica</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ ENFOQUE 1 ============ -->
+<div class="band">
+  <p class="band-label">Enfoque <span class="n">1</span> · Ángulos en la circunferencia</p>
+  <h2>El ángulo se lee en el arco</h2>
+  <p class="lead">Dónde está el vértice lo decide todo: en el centro vale lo mismo que el arco; sobre el borde, la mitad; dentro, la semisuma; fuera, la semidiferencia.</p>
+</div>
+
+<!-- CENTRAL -->
+<section class="card" id="central">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-central" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><path fill="none" stroke="#c8781e" stroke-width="4" stroke-linecap="round" d="M 258.3288528313429 130.89870045663767 A 110 110 0 0 0 130.89870045663767 41.671147168657114"></path><line stroke="#5a6473" stroke-width="2" x1="150" y1="150" x2="258.3288528313429" y2="130.89870045663767"></line><line stroke="#5a6473" stroke-width="2" x1="150" y1="150" x2="130.89870045663767" y2="41.671147168657114"></line><path fill="none" stroke="#d23c28" stroke-width="2.5" d="M 175.6050015783174 145.4851473806598 A 26 26 0 0 0 145.4851473806598 124.39499842168259"></path><circle cx="150" cy="150" r="3" fill="#1b2330"></circle><circle r="13" fill="transparent" class="handle" cx="258.3288528313429" cy="130.89870045663767"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="258.3288528313429" cy="130.89870045663767"></circle><circle r="13" fill="transparent" class="handle" cx="130.89870045663767" cy="41.671147168657114"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="130.89870045663767" cy="41.671147168657114"></circle><text x="272.3288528313429" y="135.89870045663767" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text><text x="116.89870045663767" y="46.671147168657114" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">B</text><text x="138" y="166" fill="#5a6473" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">O</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra A y B sobre el borde</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">1</span>Ángulo central</p>
+      <h3>Vale lo mismo que su arco</h3>
+      <p>El vértice está en el <b>centro</b> y los lados son dos radios. El ángulo mide exactamente el arco que abarca.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi><mover><mo><mi>A</mi><mi>B</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><annotation encoding="application/x-tex">\alpha = \overset{\frown}{AB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal" style="margin-right: 0.0037em;">α</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 1.2337em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span class="swatch" style="background:var(--ang)"></span>Ángulo <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal" style="margin-right: 0.0037em;">α</span></span></span></span></span> = <b id="c-ang">90.0°</b></span>
+        <span class="chip"><span class="swatch" style="background:var(--arc)"></span>Arco <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mover><mo><mi>A</mi><mi>B</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><annotation encoding="application/x-tex">\overset{\frown}{AB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.2337em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span></span> = <b id="c-arc">90.0°</b></span>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span>Muévelos: el número del ángulo y el del arco son <b>siempre iguales</b>. Es la referencia de todos los demás.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRITO -->
+<section class="card" id="inscrito">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-inscrito" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><path fill="none" stroke="#c8781e" stroke-width="4" stroke-linecap="round" d="M 46.633811713550074 187.62221576582357 A 110 110 0 0 0 253.36618828644993 187.62221576582354"></path><line stroke="#5a6473" stroke-width="2" x1="150" y1="40" x2="46.633811713550074" y2="187.62221576582357"></line><line stroke="#5a6473" stroke-width="2" x1="150" y1="40" x2="253.36618828644993" y2="187.62221576582354"></line><path fill="none" stroke="#d23c28" stroke-width="2.5" d="M 136.2341655275749 59.6596490629358 A 24 24 0 0 0 163.7658344724251 59.6596490629358"></path><circle r="13" fill="transparent" class="handle" cx="150" cy="40"></circle><circle r="6.5" fill="#fffdf6" stroke="#d23c28" stroke-width="2.5" class="handle" pointer-events="none" cx="150" cy="40"></circle><circle r="13" fill="transparent" class="handle" cx="46.633811713550074" cy="187.62221576582357"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="46.633811713550074" cy="187.62221576582357"></circle><circle r="13" fill="transparent" class="handle" cx="253.36618828644993" cy="187.62221576582354"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="253.36618828644993" cy="187.62221576582354"></circle><text x="136" y="32" fill="#d23c28" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">V</text><text x="32.633811713550074" y="192.62221576582357" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text><text x="267.3661882864499" y="192.62221576582354" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">B</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra V, A y B</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">2</span>Ángulo inscrito</p>
+      <h3>La mitad del arco que abarca</h3>
+      <p>El vértice <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span></span></span></span></span> está <b>sobre</b> la circunferencia y los lados son dos cuerdas. Mide la mitad del arco <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mover><mo><mi>A</mi><mi>B</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><annotation encoding="application/x-tex">\overset{\frown}{AB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.2337em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span></span>.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi><mover><mo><mi>A</mi><mi>B</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\beta = \dfrac{\overset{\frown}{AB}}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8889em; vertical-align: -0.1944em;"></span><span class="mord mathnormal" style="margin-right: 0.0528em;">β</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 2.5967em; vertical-align: -0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.9107em;"><span class="" style="top: -2.5477em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="mord"><span class="mord">2</span></span></span><span class="" style="top: -3.4637em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.9107em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="mord"><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.686em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span class="swatch" style="background:var(--ang)"></span>Inscrito <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8889em; vertical-align: -0.1944em;"></span><span class="mord mathnormal" style="margin-right: 0.0528em;">β</span></span></span></span></span> = <b id="i-ang">70.0°</b></span>
+        <span class="chip"><span class="swatch" style="background:var(--arc)"></span>Arco <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mover><mo><mi>A</mi><mi>B</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><annotation encoding="application/x-tex">\overset{\frown}{AB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.2337em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span></span> = <b id="i-arc">140.0°</b></span>
+        <span class="chip ok" id="i-prop">central = 2β = 140.0° ✓</span>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span>Mueve solo <b>V</b> sin tocar A y B: el ángulo <b>no cambia</b>. Todos los inscritos sobre el mismo arco son iguales.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMI -->
+<section class="card" id="semi">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-semi" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><path fill="none" stroke="#c8781e" stroke-width="4" stroke-linecap="round" d="M 149.99999999999997 260 A 110 110 0 0 0 234.26488874308757 79.29336293448068"></path><line x1="79.99999999999997" y1="260" x2="219.99999999999997" y2="260" stroke="#1e9682" stroke-width="2.5"></line><line stroke="#5a6473" stroke-width="2" x1="149.99999999999997" y1="260" x2="234.26488874308757" y2="79.29336293448068"></line><path fill="none" stroke="#d23c28" stroke-width="2.5" d="M 175.99999999999997 260 A 26 26 0 0 0 160.98807480525815 236.43599753704711"></path><circle cx="149.99999999999997" cy="260" r="6.5" fill="#fffdf6" stroke="#d23c28" stroke-width="2.5"></circle><circle r="13" fill="transparent" class="handle" cx="234.26488874308757" cy="79.29336293448068"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="234.26488874308757" cy="79.29336293448068"></circle><text x="149.99999999999997" y="280" fill="#d23c28" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">V</text><text x="203.99999999999997" y="276" fill="#1e9682" font-size="10" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">tangente</text><text x="248.26488874308757" y="84.29336293448068" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra A (V fija con su tangente)</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">3</span>Ángulo semi-inscrito</p>
+      <h3>Cuerda y tangente, también la mitad</h3>
+      <p>El vértice está sobre el borde, pero un lado es una <b>cuerda</b> y el otro la <b>tangente</b>. Mide la mitad del arco encerrado.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi><mover><mo><mi>V</mi><mi>A</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\gamma = \dfrac{\overset{\frown}{VA}}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.625em; vertical-align: -0.1944em;"></span><span class="mord mathnormal" style="margin-right: 0.0556em;">γ</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 2.5967em; vertical-align: -0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.9107em;"><span class="" style="top: -2.5477em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="mord"><span class="mord">2</span></span></span><span class="" style="top: -3.4637em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.9107em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="mord"><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="mord mathnormal">A</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.686em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span class="swatch" style="background:var(--ang)"></span>Semi-inscrito <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.625em; vertical-align: -0.1944em;"></span><span class="mord mathnormal" style="margin-right: 0.0556em;">γ</span></span></span></span></span> = <b id="s-ang">65.0°</b></span>
+        <span class="chip"><span class="swatch" style="background:var(--arc)"></span>Arco <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mover><mo><mi>V</mi><mi>A</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><annotation encoding="application/x-tex">\overset{\frown}{VA}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.2337em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="mord mathnormal">A</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span></span> = <b id="s-arc">130.0°</b></span>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span>Es el caso límite del inscrito cuando una cuerda se acuesta sobre la tangente.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERIOR -->
+<section class="card" id="interior">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-interior" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><path fill="none" stroke="#c8781e" stroke-width="4" stroke-linecap="round" d="M 245.26279441628827 95 A 110 110 0 0 0 54.73720558371174 95"></path><path fill="none" stroke="#c8781e" stroke-width="4" stroke-linecap="round" d="M 245.26279441628822 205.00000000000006 A 110 110 0 1 0 54.737205583711756 205"></path><line stroke="#5a6473" stroke-width="2" x1="54.73720558371174" y1="95" x2="245.26279441628822" y2="205.00000000000006"></line><line stroke="#5a6473" stroke-width="2" x1="245.26279441628827" y1="95" x2="54.737205583711756" y2="205"></line><path fill="none" stroke="#d23c28" stroke-width="2.5" d="M 132.67949192431124 140 A 20 20 0 0 1 167.32050807568876 140"></path><circle r="3.5" fill="#d23c28" cx="150" cy="150"></circle><circle r="13" fill="transparent" class="handle" cx="54.73720558371174" cy="95"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="54.73720558371174" cy="95"></circle><text x="41.73720558371174" y="90" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text><circle r="13" fill="transparent" class="handle" cx="245.26279441628827" cy="95"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="245.26279441628827" cy="95"></circle><text x="258.2627944162883" y="90" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">B</text><circle r="13" fill="transparent" class="handle" cx="54.737205583711756" cy="205"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="54.737205583711756" cy="205"></circle><text x="41.737205583711756" y="218" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">C</text><circle r="13" fill="transparent" class="handle" cx="245.26279441628822" cy="205.00000000000006"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="245.26279441628822" cy="205.00000000000006"></circle><text x="258.2627944162882" y="218.00000000000006" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">D</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra los 4 extremos</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">4</span>Ángulo interior</p>
+      <h3>Semisuma de los arcos opuestos</h3>
+      <p>Dos cuerdas se cruzan <b>dentro</b>. El ángulo mide la semisuma del arco que tiene de frente y el de espaldas.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi><mover><mo><mi>A</mi><mi>B</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi><mo>+</mo><mi><mover><mo><mi>C</mi><mi>D</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\delta = \dfrac{\overset{\frown}{AB}+\overset{\frown}{CD}}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0379em;">δ</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 2.5967em; vertical-align: -0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.9107em;"><span class="" style="top: -2.5477em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="mord"><span class="mord">2</span></span></span><span class="" style="top: -3.4637em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.9107em;"><span class="pstrut" style="height: 3.2337em;"></span><span class="mord"><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal" style="margin-right: 0.0715em;">C</span><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.686em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span class="swatch" style="background:var(--ang)"></span>Interior <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0379em;">δ</span></span></span></span></span> = <b id="n-ang">180.0°</b></span>
+        <span class="chip"><span class="swatch" style="background:var(--arc)"></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mover><mo><mi>A</mi><mi>B</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><annotation encoding="application/x-tex">\overset{\frown}{AB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.2337em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span></span> = <b id="n-a1">120.0°</b></span>
+        <span class="chip"><span class="swatch" style="background:var(--arc)"></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi><mover><mo><mi>C</mi><mi>D</mi></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><annotation encoding="application/x-tex">\overset{\frown}{CD}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.2337em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.2337em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord mathnormal" style="margin-right: 0.0715em;">C</span><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span></span></span></span><span class="" style="top: -3.8833em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span></span> = <b id="n-a2">240.0°</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTERIOR -->
+<section class="card" id="exterior">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-exterior" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><path fill="none" stroke="#c8781e" stroke-width="4" stroke-linecap="round" d="M 95.00000000000003 54.73720558371174 A 110 110 0 0 0 94.99999999999994 245.26279441628822"></path><path fill="none" stroke="#c8781e" stroke-width="4" stroke-linecap="round" opacity="0.55" d="M 50.3061434259685 196.48800879147691 A 110 110 0 1 0 50.3061434259685 103.51199120852306"></path><line stroke="#5a6473" stroke-width="2" x1="270" y1="150" x2="95.00000000000003" y2="54.73720558371174"></line><line stroke="#5a6473" stroke-width="2" x1="270" y1="150" x2="94.99999999999994" y2="245.26279441628822"></line><path fill="none" stroke="#d23c28" stroke-width="2.5" d="M 245.4076049518037 136.6129127218259 A 28 28 0 0 0 245.4076049518037 163.3870872781741"></path><circle r="13" fill="transparent" class="handle" cx="270" cy="150"></circle><circle r="6.5" fill="#fffdf6" stroke="#d23c28" stroke-width="2.5" class="handle" pointer-events="none" cx="270" cy="150"></circle><circle r="13" fill="transparent" class="handle" cx="50.3061434259685" cy="103.51199120852306"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="50.3061434259685" cy="103.51199120852306"></circle><circle r="13" fill="transparent" class="handle" cx="95.00000000000003" cy="54.73720558371174"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="95.00000000000003" cy="54.73720558371174"></circle><circle r="13" fill="transparent" class="handle" cx="50.3061434259685" cy="196.48800879147691"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="50.3061434259685" cy="196.48800879147691"></circle><circle r="13" fill="transparent" class="handle" cx="94.99999999999994" cy="245.26279441628822"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="94.99999999999994" cy="245.26279441628822"></circle><text x="283" y="155" fill="#d23c28" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">P</text><text x="37.3061434259685" y="98.51199120852306" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text><text x="82.00000000000003" y="49.73720558371174" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">B</text><text x="37.3061434259685" y="209.48800879147691" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">C</text><text x="81.99999999999994" y="258.2627944162882" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">D</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra P y los puntos de corte</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">5</span>Ángulo exterior</p>
+      <h3>Semidiferencia de los arcos</h3>
+      <p>El vértice <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span></span></span></span></span> está <b>fuera</b>. El ángulo mide la semidiferencia: arco lejano menos arco cercano, dividido en dos.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi><mover><mo><mtext>lejano</mtext></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi><mo>−</mo><mi><mover><mo><mtext>cercano</mtext></mo><mo lspace="0em" rspace="0em">⌢</mo></mover></mi></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\varepsilon = \dfrac{\overset{\frown}{\text{lejano}}-\overset{\frown}{\text{cercano}}}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 2.6078em; vertical-align: -0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.9218em;"><span class="" style="top: -2.5588em;"><span class="pstrut" style="height: 3.2448em;"></span><span class="mord"><span class="mord">2</span></span></span><span class="" style="top: -3.4748em;"><span class="pstrut" style="height: 3.2448em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.9218em;"><span class="pstrut" style="height: 3.2448em;"></span><span class="mord"><span class="mord"><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.2448em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord text"><span class="mord">lejano</span></span></span></span></span><span class="" style="top: -3.8944em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.1944em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mord"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.9809em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class=""><span class="mop"><span class="mord text"><span class="mord">cercano</span></span></span></span></span><span class="" style="top: -3.6306em; margin-left: 0em;"><span class="pstrut" style="height: 3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">⌢</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.686em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span class="swatch" style="background:var(--ang)"></span>Exterior <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span> = <b id="e-ang">95.0°</b></span>
+        <span class="chip"><span class="swatch" style="background:var(--arc)"></span>lejano = <b id="e-far">310.0°</b></span>
+        <span class="chip"><span class="swatch" style="background:var(--arc)"></span>cercano = <b id="e-near">120.0°</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENFOQUE 2 ============ -->
+<div class="band">
+  <p class="band-label">Enfoque <span class="n">2</span> · Segmentos · Potencia de un punto</p>
+  <h2>Un mismo producto, tres disfraces</h2>
+  <p class="lead">Para cualquier punto y cualquier recta que corte la circunferencia, (distancia al corte cercano) × (distancia al lejano) es constante. De ahí salen los tres teoremas.</p>
+</div>
+
+<!-- CUERDAS -->
+<section class="card" id="cuerdas">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-cuerdas" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><line stroke="#5a6473" stroke-width="2" x1="46.63381171355009" y1="112.37778423417643" x2="258.3288528313429" y2="169.10129954336244"></line><line stroke="#5a6473" stroke-width="2" x1="205" y1="54.737205583711756" x2="112.37778423417637" y2="253.3661882864499"></line><circle r="3.5" fill="#d23c28" cx="163.51751649557372" cy="143.69667853887748"></circle><circle r="13" fill="transparent" class="handle" cx="46.63381171355009" cy="112.37778423417643"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="46.63381171355009" cy="112.37778423417643"></circle><text x="33.63381171355009" y="107.37778423417643" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text><circle r="13" fill="transparent" class="handle" cx="258.3288528313429" cy="169.10129954336244"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="258.3288528313429" cy="169.10129954336244"></circle><text x="271.3288528313429" y="182.10129954336244" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">B</text><circle r="13" fill="transparent" class="handle" cx="205" cy="54.737205583711756"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="205" cy="54.737205583711756"></circle><text x="218" y="49.737205583711756" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">C</text><circle r="13" fill="transparent" class="handle" cx="112.37778423417637" cy="253.3661882864499"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="112.37778423417637" cy="253.3661882864499"></circle><text x="99.37778423417637" y="266.36618828644987" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">D</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra A, B, C, D</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">6</span>Teorema de las cuerdas</p>
+      <h3>Productos iguales al cruzarse</h3>
+      <p>Dos cuerdas se cortan en <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span></span></span></span></span> dentro de la circunferencia. El producto de los segmentos de una iguala al de la otra.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>P</mi><mi>A</mi></mrow><mo stretchy="true">‾</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>P</mi><mi>B</mi></mrow><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mrow><mi>P</mi><mi>C</mi></mrow><mo stretchy="true">‾</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>P</mi><mi>D</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{PA}\cdot\overline{PB} = \overline{PC}\cdot\overline{PD}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal">A</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0502em;">PB</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0715em;">PC</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>A</mi><mo>⋅</mo><mi>P</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">PA\cdot PB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.0502em;">PB</span></span></span></span></span> = <b id="ch-1">24.5</b></span>
+        <span class="chip"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>C</mi><mo>⋅</mo><mi>P</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">PC\cdot PD</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.0715em;">PC</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span></span></span></span></span> = <b id="ch-2">24.5</b></span>
+        <span class="chip ok" id="ch-ok" style="display: flex;">iguales ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECANTES -->
+<section class="card" id="secantes">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-secantes" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><line stroke="#5a6473" stroke-width="2" x1="28" y1="150" x2="240.10672487178908" y2="86.90659200138494"></line><line stroke="#5a6473" stroke-width="2" x1="28" y1="150" x2="240.10672487178908" y2="213.0934079986151"></line><circle r="13" fill="transparent" class="handle" cx="28" cy="150"></circle><circle r="6.5" fill="#fffdf6" stroke="#d23c28" stroke-width="2.5" class="handle" pointer-events="none" cx="28" cy="150"></circle><circle r="13" fill="transparent" class="handle" cx="240.10672487178908" cy="86.90659200138494"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="240.10672487178908" cy="86.90659200138494"></circle><circle r="13" fill="transparent" class="handle" cx="240.10672487178908" cy="213.0934079986151"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="240.10672487178908" cy="213.0934079986151"></circle><circle r="4" fill="#5a6473" cx="40.058497635853364" cy="146.4130712420876"></circle><circle r="4" fill="#5a6473" cx="40.058497635853364" cy="153.5869287579124"></circle><text x="15" y="155" fill="#d23c28" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">P</text><text x="27.058497635853364" y="141.4130712420876" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text><text x="253.10672487178908" y="81.90659200138494" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">B</text><text x="27.058497635853364" y="166.5869287579124" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">C</text><text x="253.10672487178908" y="226.0934079986151" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">D</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra P y los cortes</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">7</span>Teorema de las secantes</p>
+      <h3>Cercano × lejano, desde fuera</h3>
+      <p>Desde un punto exterior <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span></span></span></span></span>, en cada secante el producto (distancia al corte cercano) × (al lejano) es el mismo.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>P</mi><mi>A</mi></mrow><mo stretchy="true">‾</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>P</mi><mi>B</mi></mrow><mo stretchy="true">‾</mo></mover><mo>=</mo><mover accent="true"><mrow><mi>P</mi><mi>C</mi></mrow><mo stretchy="true">‾</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>P</mi><mi>D</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{PA}\cdot\overline{PB} = \overline{PC}\cdot\overline{PD}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal">A</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0502em;">PB</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0715em;">PC</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>A</mi><mo>⋅</mo><mi>P</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">PA\cdot PB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.0502em;">PB</span></span></span></span></span> = <b id="se-1">5.8</b></span>
+        <span class="chip"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>C</mi><mo>⋅</mo><mi>P</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">PC\cdot PD</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.0715em;">PC</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span></span></span></span></span> = <b id="se-2">5.8</b></span>
+        <span class="chip ok" id="se-ok" style="display: flex;">iguales ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TANGENTE -->
+<section class="card" id="tangente">
+  <div class="card-grid">
+    <div class="card-fig">
+      <svg class="figsvg" id="svg-tangente" viewBox="0 0 300 300"><circle cx="150" cy="150" r="110" fill="#fffdf6" stroke="#cabfa6" stroke-width="2"></circle><line stroke="#5a6473" stroke-width="2" x1="28" y1="150" x2="253.36618828644993" y2="112.37778423417643"></line><line stroke="#1e9682" stroke-width="2.5" x1="28" y1="150" x2="50.81967213114754" y2="197.5737591937712"></line><circle r="13" fill="transparent" class="handle" cx="28" cy="150"></circle><circle r="6.5" fill="#fffdf6" stroke="#d23c28" stroke-width="2.5" class="handle" pointer-events="none" cx="28" cy="150"></circle><circle r="13" fill="transparent" class="handle" cx="253.36618828644993" cy="112.37778423417643"></circle><circle r="6.5" fill="#fffdf6" stroke="#c8781e" stroke-width="2.5" class="handle" pointer-events="none" cx="253.36618828644993" cy="112.37778423417643"></circle><circle r="4" fill="#5a6473" cx="40.01829829486469" cy="147.9936874514081"></circle><circle r="5" fill="#1e9682" cx="50.81967213114754" cy="197.5737591937712"></circle><text x="15" y="155" fill="#d23c28" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">P</text><text x="27.018298294864692" y="141.9936874514081" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">A</text><text x="266.3661882864499" y="117.37778423417643" fill="#1b2330" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">B</text><text x="37.81967213114754" y="213.5737591937712" fill="#1e9682" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle" pointer-events="none">T</text></svg>
+      <p class="fig-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>Arrastra P y la secante</p>
+    </div>
+    <div class="card-body">
+      <p class="card-kicker"><span class="dot">8</span>Secante y tangente</p>
+      <h3>La tangente cuenta al cuadrado</h3>
+      <p>La tangente es una secante cuyos dos cortes se juntaron en <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span></span></span></span></span>. Por eso aparece elevada al cuadrado.</p>
+      <div class="formula"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover accent="true"><mrow><mi>P</mi><mi>T</mi></mrow><mo stretchy="true">‾</mo></mover><mrow> <mn>2</mn></mrow></msup><mo>=</mo><mover accent="true"><mrow><mi>P</mi><mi>A</mi></mrow><mo stretchy="true">‾</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>P</mi><mi>B</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{PT}^{\,2} = \overline{PA}\cdot\overline{PB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.0873em;"></span><span class="mord"><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">PT</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.0873em;"><span class="" style="top: -3.3362em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mspace mtight" style="margin-right: 0.1952em;"></span><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal">A</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.8833em;"></span><span class="mord overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8833em;"><span class="" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0502em;">PB</span></span></span><span class="" style="top: -3.8033em;"><span class="pstrut" style="height: 3em;"></span><span class="overline-line" style="border-bottom-width: 0.04em;"></span></span></span></span></span></span></span></span></span></span></div>
+      <div class="readout">
+        <span class="chip"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">PT^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8141em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8141em;"><span class="" style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span> = <b id="ta-1">5.8</b></span>
+        <span class="chip"><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>A</mi><mo>⋅</mo><mi>P</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">PA\cdot PB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.0502em;">PB</span></span></span></span></span> = <b id="ta-2">5.8</b></span>
+        <span class="chip ok" id="ta-ok" style="display: flex;">iguales ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="practice" id="practica">
+  <h3>Pon a prueba la propiedad</h3>
+  <p class="q">Diez ejercicios con valores nuevos cada vez. Escribe el resultado y comprueba.</p>
+  <div class="qbox">
+    <div class="qsplit">
+      <div class="qfig"><svg id="q-svg" viewBox="0 0 240 240"><circle cx="120" cy="120" r="88" fill="#15202e" stroke="#46536a" stroke-width="2"></circle><path d="M 37.30704937084006 150.09777261265884 A 88 88 0 0 0 132.24723288448575 207.1435900492582" fill="none" stroke="#e09a4a" stroke-width="3.5" stroke-linecap="round"></path><line x1="165.3233505920848" y1="44.56927753821414" x2="37.30704937084006" y2="150.09777261265884" stroke="#8b97aa" stroke-width="2"></line><line x1="165.3233505920848" y1="44.56927753821414" x2="132.24723288448575" y2="207.1435900492582" stroke="#8b97aa" stroke-width="2"></line><path d="M 149.89085892433042 57.290841943769415 A 20 20 0 0 0 161.33599190374085 64.16777163063072" fill="none" stroke="#ff6a55" stroke-width="2.5"></path><circle cx="37.30704937084006" cy="150.09777261265884" r="4" fill="#c8781e"></circle><circle cx="132.24723288448575" cy="207.1435900492582" r="4" fill="#c8781e"></circle><circle cx="165.3233505920848" cy="44.56927753821414" r="4" fill="#ff6a55"></circle><text x="25.307049370840062" y="154.09777261265884" fill="#cdd3dd" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle">A</text><text x="144.24723288448575" y="211.1435900492582" fill="#cdd3dd" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle">B</text><text x="165.3233505920848" y="35.56927753821414" fill="#ff6a55" font-size="13" font-family="Helvetica Neue,Arial,sans-serif" font-style="italic" text-anchor="middle">V</text><text x="183.3233505920848" y="58.56927753821414" fill="#ff6a55" font-size="12" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" text-anchor="middle">39°</text><text x="66.43604020935433" y="213.14539927301968" fill="#e09a4a" font-size="12" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" text-anchor="middle">?</text></svg></div>
+      <div class="qmain">
+        <p class="prompt" id="q-prompt">Un ángulo <b>inscrito</b> mide 39°. ¿Cuánto mide el arco que abarca?</p>
+        <div class="qrow">
+          <input type="number" id="q-input" placeholder="tu respuesta" step="any">
+          <button class="btn" id="q-check">Comprobar</button>
+          <span class="fb" id="q-fb"></span>
+        </div>
+      </div>
+    </div>
+    <div class="qnav">
+      <span class="qcount" id="q-count">Pregunta 3 / 10 · Aciertos: 0</span>
+      <button class="btn" id="q-next">Siguiente →</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="cierre">Cierre · ¿Qué aprendí hoy?</span>
+    <span class="meta">Complemento Matemático · Prof. Bastiani Calabrano · complemento.matematico.cm@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+/* ===== Relaciones métricas en la circunferencia · interactividad ===== */
+const NS = "http://www.w3.org/2000/svg";
+const CX = 150, CY = 150, R = 110;   // centro y radio en coords SVG
+const COL = {
+  ink:"#1b2330", line:"#cabfa6", arc:"#c8781e", ang:"#d23c28",
+  teal:"#1e9682", slate:"#5a6473", gold:"#b8862a"
+};
+
+/* ---------- helpers SVG ---------- */
+function el(tag, attrs){ const e=document.createElementNS(NS,tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function onCircle(deg){ const r=deg*Math.PI/180;
+  return [CX + R*Math.cos(r), CY - R*Math.sin(r)]; }     // y invertida (pantalla)
+function angOf(x,y){ let a=Math.atan2(-(y-CY), x-CX)*180/Math.PI; return (a+360)%360; }
+function fmt(v){ return v.toFixed(1)+"°"; }
+function fmt1(v){ return v.toFixed(1); }
+
+/* arco menor->mayor en grados, recorrido positivo de a a b */
+function arcSpan(a,b){ let d=(b-a)%360; if(d<0)d+=360; return d; }
+
+/* dibuja un arco SVG sobre la circunferencia desde ángulo a hasta b (sentido antihorario) */
+function arcPath(a,b,r=R){
+  let sweep=arcSpan(a,b);
+  const [x1,y1]=polar(a,r), [x2,y2]=polar(b,r);
+  const large = sweep>180?1:0;
+  // en pantalla y va hacia abajo, recorrido antihorario matematico = sweep-flag 0
+  return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 0 ${x2} ${y2}`;
+}
+function polar(deg,r=R){ const t=deg*Math.PI/180; return [CX+r*Math.cos(t), CY - r*Math.sin(t)]; }
+
+/* arco pequeño que marca la abertura de un ángulo en el vértice V entre direcciones a P1 y P2 */
+function aperturePath(V, P1, P2, rad){
+  const a1 = Math.atan2(-(P1[1]-V[1]), P1[0]-V[0]);
+  const a2 = Math.atan2(-(P2[1]-V[1]), P2[0]-V[0]);
+  let d = a2 - a1; while(d<=-Math.PI)d+=2*Math.PI; while(d>Math.PI)d-=2*Math.PI;
+  const large = Math.abs(d)>Math.PI?1:0;
+  const sweep = d>0?0:1; // pantalla invertida
+  const s=[V[0]+rad*Math.cos(a1), V[1]-rad*Math.sin(a1)];
+  const e=[V[0]+rad*Math.cos(a2), V[1]-rad*Math.sin(a2)];
+  return `M ${s[0]} ${s[1]} A ${rad} ${rad} 0 ${large} ${sweep} ${e[0]} ${e[1]}`;
+}
+
+/* ---------- gestor de arrastre genérico ---------- */
+function makeDraggable(svg, handle, onMove){
+  let active=false;
+  function pt(evt){
+    const r=svg.getBoundingClientRect();
+    const cx=(evt.touches?evt.touches[0].clientX:evt.clientX);
+    const cy=(evt.touches?evt.touches[0].clientY:evt.clientY);
+    const vb=svg.viewBox.baseVal;
+    return [ (cx-r.left)/r.width*vb.width, (cy-r.top)/r.height*vb.height ];
+  }
+  function start(e){active=true; e.preventDefault();}
+  function move(e){ if(!active)return; const [x,y]=pt(e); onMove(x,y); e.preventDefault(); }
+  function end(){active=false;}
+  handle.addEventListener("mousedown",start);
+  handle.addEventListener("touchstart",start,{passive:false});
+  window.addEventListener("mousemove",move);
+  window.addEventListener("touchmove",move,{passive:false});
+  window.addEventListener("mouseup",end);
+  window.addEventListener("touchend",end);
+}
+
+/* punto-control reutilizable: devuelve el <circle> handle */
+function controlPoint(svg, color){
+  const halo = el("circle",{r:13,fill:"transparent",class:"handle"});
+  const dot  = el("circle",{r:6.5,fill:"#fffdf6",stroke:color,"stroke-width":2.5,class:"handle","pointer-events":"none"});
+  svg.appendChild(halo); svg.appendChild(dot);
+  return {halo,dot,set:(x,y)=>{halo.setAttribute("cx",x);halo.setAttribute("cy",y);
+    dot.setAttribute("cx",x);dot.setAttribute("cy",y);}};
+}
+
+function baseCircle(svg){
+  svg.appendChild(el("circle",{cx:CX,cy:CY,r:R,fill:"#fffdf6",stroke:COL.line,"stroke-width":2}));
+}
+function label(svg,txt,x,y,color){
+  const t=el("text",{x,y,fill:color||COL.ink,"font-size":13,"font-family":"Helvetica Neue,Arial,sans-serif",
+    "font-style":"italic","text-anchor":"middle","pointer-events":"none"}); t.textContent=txt;
+  svg.appendChild(t); return t;
+}
+
+/* ============================================================
+   1. CENTRAL
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-central");
+  baseCircle(svg);
+  const arc=el("path",{fill:"none",stroke:COL.arc,"stroke-width":4,"stroke-linecap":"round"}); svg.appendChild(arc);
+  const lA=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(lA);
+  const lB=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(lB);
+  const ap=el("path",{fill:"none",stroke:COL.ang,"stroke-width":2.5}); svg.appendChild(ap);
+  const ctr=el("circle",{cx:CX,cy:CY,r:3,fill:COL.ink}); svg.appendChild(ctr);
+  const pA=controlPoint(svg,COL.arc), pB=controlPoint(svg,COL.arc);
+  const tA=label(svg,"A",0,0), tB=label(svg,"B",0,0), tO=label(svg,"O",CX-12,CY+16,COL.slate);
+  let aA=10, aB=100;
+  function render(){
+    const A=onCircle(aA), B=onCircle(aB);
+    lA.setAttribute("x1",CX);lA.setAttribute("y1",CY);lA.setAttribute("x2",A[0]);lA.setAttribute("y2",A[1]);
+    lB.setAttribute("x1",CX);lB.setAttribute("y1",CY);lB.setAttribute("x2",B[0]);lB.setAttribute("y2",B[1]);
+    arc.setAttribute("d",arcPath(aA,aB));
+    ap.setAttribute("d",aperturePath([CX,CY],A,B,26));
+    pA.set(...A);pB.set(...B);
+    tA.setAttribute("x",A[0]+(A[0]>CX?14:-14));tA.setAttribute("y",A[1]+5);
+    tB.setAttribute("x",B[0]+(B[0]>CX?14:-14));tB.setAttribute("y",B[1]+5);
+    const span=arcSpan(aA,aB);
+    document.getElementById("c-ang").textContent=fmt(span);
+    document.getElementById("c-arc").textContent=fmt(span);
+  }
+  makeDraggable(svg,pA.halo,(x,y)=>{aA=angOf(x,y);render();});
+  makeDraggable(svg,pB.halo,(x,y)=>{aB=angOf(x,y);render();});
+  render();
+})();
+
+/* ============================================================
+   2. INSCRITO
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-inscrito");
+  baseCircle(svg);
+  const arc=el("path",{fill:"none",stroke:COL.arc,"stroke-width":4,"stroke-linecap":"round"}); svg.appendChild(arc);
+  const lA=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(lA);
+  const lB=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(lB);
+  const ap=el("path",{fill:"none",stroke:COL.ang,"stroke-width":2.5}); svg.appendChild(ap);
+  const pV=controlPoint(svg,COL.ang), pA=controlPoint(svg,COL.arc), pB=controlPoint(svg,COL.arc);
+  const tV=label(svg,"V",0,0,COL.ang),tA=label(svg,"A",0,0),tB=label(svg,"B",0,0);
+  let aV=90,aA=200,aB=340;
+  function render(){
+    const V=onCircle(aV),A=onCircle(aA),B=onCircle(aB);
+    lA.setAttribute("x1",V[0]);lA.setAttribute("y1",V[1]);lA.setAttribute("x2",A[0]);lA.setAttribute("y2",A[1]);
+    lB.setAttribute("x1",V[0]);lB.setAttribute("y1",V[1]);lB.setAttribute("x2",B[0]);lB.setAttribute("y2",B[1]);
+    // arco AB que NO contiene a V
+    let span=arcSpan(aA,aB);
+    // queremos el arco opuesto a V; comprobamos si V está en (aA->aB)
+    let vIn = arcSpan(aA,aV) < span;
+    if(vIn){ arc.setAttribute("d",arcPath(aB,aA)); span=360-span; }
+    else   { arc.setAttribute("d",arcPath(aA,aB)); }
+    ap.setAttribute("d",aperturePath(V,A,B,24));
+    pV.set(...V);pA.set(...A);pB.set(...B);
+    tV.setAttribute("x",V[0]+(V[0]>CX?14:-14));tV.setAttribute("y",V[1]+(V[1]>CY?16:-8));
+    tA.setAttribute("x",A[0]+(A[0]>CX?14:-14));tA.setAttribute("y",A[1]+5);
+    tB.setAttribute("x",B[0]+(B[0]>CX?14:-14));tB.setAttribute("y",B[1]+5);
+    const ins=span/2;
+    document.getElementById("i-ang").textContent=fmt(ins);
+    document.getElementById("i-arc").textContent=fmt(span);
+    document.getElementById("i-prop").textContent="central = 2β = "+fmt(span)+" ✓";
+  }
+  makeDraggable(svg,pV.halo,(x,y)=>{aV=angOf(x,y);render();});
+  makeDraggable(svg,pA.halo,(x,y)=>{aA=angOf(x,y);render();});
+  makeDraggable(svg,pB.halo,(x,y)=>{aB=angOf(x,y);render();});
+  render();
+})();
+
+/* ============================================================
+   3. SEMI-INSCRITO  (V fijo abajo, tangente horizontal)
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-semi");
+  baseCircle(svg);
+  const aV=270; const V=onCircle(aV);
+  const arc=el("path",{fill:"none",stroke:COL.arc,"stroke-width":4,"stroke-linecap":"round"}); svg.appendChild(arc);
+  const tan=el("line",{x1:V[0]-70,y1:V[1],x2:V[0]+70,y2:V[1],stroke:COL.teal,"stroke-width":2.5}); svg.appendChild(tan);
+  const lA=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(lA);
+  const ap=el("path",{fill:"none",stroke:COL.ang,"stroke-width":2.5}); svg.appendChild(ap);
+  const pV=el("circle",{cx:V[0],cy:V[1],r:6.5,fill:"#fffdf6",stroke:COL.ang,"stroke-width":2.5}); svg.appendChild(pV);
+  const pA=controlPoint(svg,COL.arc);
+  label(svg,"V",V[0],V[1]+20,COL.ang);
+  const tlab=label(svg,"tangente",V[0]+54,V[1]+16,COL.teal); tlab.setAttribute("font-size",10);
+  const tA=label(svg,"A",0,0);
+  let aA=40;
+  function render(){
+    const A=onCircle(aA);
+    lA.setAttribute("x1",V[0]);lA.setAttribute("y1",V[1]);lA.setAttribute("x2",A[0]);lA.setAttribute("y2",A[1]);
+    // arco de V a A (el encerrado, antihorario de V hacia A pasando por el lado de A)
+    arc.setAttribute("d",arcPath(aV,aA));
+    // abertura entre tangente (hacia A's side) y cuerda
+    const tanPt=[A[0]>V[0]?V[0]+40:V[0]-40, V[1]];
+    ap.setAttribute("d",aperturePath(V,tanPt,A,26));
+    pA.set(...A);
+    tA.setAttribute("x",A[0]+(A[0]>CX?14:-14));tA.setAttribute("y",A[1]+5);
+    const span=arcSpan(aV,aA);
+    document.getElementById("s-ang").textContent=fmt(span/2);
+    document.getElementById("s-arc").textContent=fmt(span);
+  }
+  makeDraggable(svg,pA.halo,(x,y)=>{ let a=angOf(x,y); aA=a; render(); });
+  render();
+})();
+
+/* ============================================================
+   4. INTERIOR
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-interior");
+  baseCircle(svg);
+  const arc1=el("path",{fill:"none",stroke:COL.arc,"stroke-width":4,"stroke-linecap":"round"}); svg.appendChild(arc1);
+  const arc2=el("path",{fill:"none",stroke:COL.arc,"stroke-width":4,"stroke-linecap":"round"}); svg.appendChild(arc2);
+  const l1=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l1);
+  const l2=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l2);
+  const ap=el("path",{fill:"none",stroke:COL.ang,"stroke-width":2.5}); svg.appendChild(ap);
+  const pP=el("circle",{r:3.5,fill:COL.ang}); svg.appendChild(pP);
+  const pts={A:150,B:30,C:210,D:330};
+  const ctrl={}, labels={};
+  ["A","B","C","D"].forEach(k=>{ ctrl[k]=controlPoint(svg,COL.arc); labels[k]=label(svg,k,0,0); });
+  function inter(P1,P2,P3,P4){ // intersección de rectas P1P2 y P3P4
+    const [x1,y1]=P1,[x2,y2]=P2,[x3,y3]=P3,[x4,y4]=P4;
+    const d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4); if(Math.abs(d)<1e-6)return [CX,CY];
+    const px=((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4))/d;
+    const py=((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4))/d;
+    return [px,py];
+  }
+  function render(){
+    const A=onCircle(pts.A),B=onCircle(pts.B),C=onCircle(pts.C),D=onCircle(pts.D);
+    // cuerdas A-D y B-C
+    l1.setAttribute("x1",A[0]);l1.setAttribute("y1",A[1]);l1.setAttribute("x2",D[0]);l1.setAttribute("y2",D[1]);
+    l2.setAttribute("x1",B[0]);l2.setAttribute("y1",B[1]);l2.setAttribute("x2",C[0]);l2.setAttribute("y2",C[1]);
+    const P=inter(A,D,B,C);
+    pP.setAttribute("cx",P[0]);pP.setAttribute("cy",P[1]);
+    arc1.setAttribute("d",arcPath(pts.B,pts.A)); // arco AB (frente)
+    arc2.setAttribute("d",arcPath(pts.D,pts.C)); // arco CD (espaldas)
+    ap.setAttribute("d",aperturePath(P,A,B,20));
+    ["A","B","C","D"].forEach(k=>{const Q=onCircle(pts[k]);ctrl[k].set(...Q);
+      labels[k].setAttribute("x",Q[0]+(Q[0]>CX?13:-13));labels[k].setAttribute("y",Q[1]+(Q[1]>CY?13:-5));});
+    const a1=arcSpan(pts.B,pts.A), a2=arcSpan(pts.D,pts.C);
+    const delta=(a1+a2)/2;
+    document.getElementById("n-ang").textContent=fmt(delta);
+    document.getElementById("n-a1").textContent=fmt(a1);
+    document.getElementById("n-a2").textContent=fmt(a2);
+  }
+  ["A","B","C","D"].forEach(k=>makeDraggable(svg,ctrl[k].halo,(x,y)=>{pts[k]=angOf(x,y);render();}));
+  render();
+})();
+
+/* ============================================================
+   5. EXTERIOR
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-exterior");
+  baseCircle(svg);
+  const arcF=el("path",{fill:"none",stroke:COL.arc,"stroke-width":4,"stroke-linecap":"round"}); svg.appendChild(arcF);
+  const arcN=el("path",{fill:"none",stroke:COL.arc,"stroke-width":4,"stroke-linecap":"round","opacity":.55}); svg.appendChild(arcN);
+  const l1=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l1);
+  const l2=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l2);
+  const ap=el("path",{fill:"none",stroke:COL.ang,"stroke-width":2.5}); svg.appendChild(ap);
+  const pP=controlPoint(svg,COL.ang);
+  // dos secantes desde P: cortan en A(lejano sup),B(lejano inf) y se definen por angulos
+  let aA=150,aB=210,aC=35,aD=325; // A,B arriba/abajo izq (lejano y cercano de secante sup/inf)
+  // simplify: secante 1 toca circ en A(cercano) y B(lejano); secante 2 en C(cercano) y D(lejano)
+  let P=[270,150];
+  const cA=controlPoint(svg,COL.arc),cB=controlPoint(svg,COL.arc),cC=controlPoint(svg,COL.arc),cD=controlPoint(svg,COL.arc);
+  const tP=label(svg,"P",0,0,COL.ang),tA=label(svg,"A",0,0),tB=label(svg,"B",0,0),tC=label(svg,"C",0,0),tD=label(svg,"D",0,0);
+  // we will define secant lines as P->A->B (A nearer) and P->C->D
+  let angs={A:155,B:120,C:205,D:240};
+  function render(){
+    const A=onCircle(angs.A),B=onCircle(angs.B),C=onCircle(angs.C),D=onCircle(angs.D);
+    l1.setAttribute("x1",P[0]);l1.setAttribute("y1",P[1]);l1.setAttribute("x2",B[0]);l1.setAttribute("y2",B[1]);
+    l2.setAttribute("x1",P[0]);l2.setAttribute("y1",P[1]);l2.setAttribute("x2",D[0]);l2.setAttribute("y2",D[1]);
+    // far arc = between B and D (the two far points); near = between A and C
+    arcF.setAttribute("d",arcPath(angs.B,angs.D));
+    arcN.setAttribute("d",arcPath(angs.C,angs.A));
+    ap.setAttribute("d",aperturePath(P,B,D,28));
+    pP.set(...P);cA.set(...A);cB.set(...B);cC.set(...C);cD.set(...D);
+    [["A",A,tA],["B",B,tB],["C",C,tC],["D",D,tD]].forEach(([k,Q,t])=>{
+      t.setAttribute("x",Q[0]+(Q[0]>CX?13:-13));t.setAttribute("y",Q[1]+(Q[1]>CY?13:-5));});
+    tP.setAttribute("x",P[0]+(P[0]>CX?13:-13));tP.setAttribute("y",P[1]+5);
+    const far=arcSpan(angs.B,angs.D), near=arcSpan(angs.C,angs.A);
+    const eps=Math.abs(far-near)/2;
+    document.getElementById("e-ang").textContent=fmt(eps);
+    document.getElementById("e-far").textContent=fmt(Math.max(far,near));
+    document.getElementById("e-near").textContent=fmt(Math.min(far,near));
+  }
+  makeDraggable(svg,pP.halo,(x,y)=>{ // P libre pero fuera del circulo
+    let dx=x-CX,dy=y-CY,d=Math.hypot(dx,dy); if(d<R+18){const s=(R+18)/d;dx*=s;dy*=s;}
+    P=[CX+dx,CY+dy];render();});
+  makeDraggable(svg,cA.halo,(x,y)=>{angs.A=angOf(x,y);render();});
+  makeDraggable(svg,cB.halo,(x,y)=>{angs.B=angOf(x,y);render();});
+  makeDraggable(svg,cC.halo,(x,y)=>{angs.C=angOf(x,y);render();});
+  makeDraggable(svg,cD.halo,(x,y)=>{angs.D=angOf(x,y);render();});
+  render();
+})();
+
+/* ============================================================
+   6. CUERDAS
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-cuerdas");
+  baseCircle(svg);
+  const l1=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l1);
+  const l2=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l2);
+  const pP=el("circle",{r:3.5,fill:COL.ang}); svg.appendChild(pP);
+  const pts={A:160,B:350,C:60,D:250};
+  const ctrl={},labels={};
+  ["A","B","C","D"].forEach(k=>{ctrl[k]=controlPoint(svg,COL.arc);labels[k]=label(svg,k,0,0);});
+  function inter(P1,P2,P3,P4){const [x1,y1]=P1,[x2,y2]=P2,[x3,y3]=P3,[x4,y4]=P4;
+    const d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);if(Math.abs(d)<1e-6)return[CX,CY];
+    return [((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4))/d,
+            ((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4))/d];}
+  function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])/R*5;} // escala a "unidades"
+  function render(){
+    const A=onCircle(pts.A),B=onCircle(pts.B),C=onCircle(pts.C),D=onCircle(pts.D);
+    l1.setAttribute("x1",A[0]);l1.setAttribute("y1",A[1]);l1.setAttribute("x2",B[0]);l1.setAttribute("y2",B[1]);
+    l2.setAttribute("x1",C[0]);l2.setAttribute("y1",C[1]);l2.setAttribute("x2",D[0]);l2.setAttribute("y2",D[1]);
+    const P=inter(A,B,C,D);pP.setAttribute("cx",P[0]);pP.setAttribute("cy",P[1]);
+    ["A","B","C","D"].forEach(k=>{const Q=onCircle(pts[k]);ctrl[k].set(...Q);
+      labels[k].setAttribute("x",Q[0]+(Q[0]>CX?13:-13));labels[k].setAttribute("y",Q[1]+(Q[1]>CY?13:-5));});
+    const p1=dist(P,A)*dist(P,B), p2=dist(P,C)*dist(P,D);
+    document.getElementById("ch-1").textContent=fmt1(p1);
+    document.getElementById("ch-2").textContent=fmt1(p2);
+    const ok=Math.abs(p1-p2)<0.4;
+    document.getElementById("ch-ok").style.display=ok?"flex":"none";
+  }
+  ["A","B","C","D"].forEach(k=>makeDraggable(svg,ctrl[k].halo,(x,y)=>{pts[k]=angOf(x,y);render();}));
+  render();
+})();
+
+/* ============================================================
+   7. SECANTES  (P y los puntos lejanos B,D son arrastrables;
+      los cercanos A,C se calculan como 2da intersección recta-círculo)
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-secantes");
+  baseCircle(svg);
+  const l1=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l1);
+  const l2=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(l2);
+  const pP=controlPoint(svg,COL.ang);
+  let P=[28,150];
+  let angB=35, angD=325;                 // puntos lejanos arrastrables
+  const cB=controlPoint(svg,COL.arc),cD=controlPoint(svg,COL.arc);
+  const dotA=el("circle",{r:4,fill:COL.slate}); svg.appendChild(dotA);
+  const dotC=el("circle",{r:4,fill:COL.slate}); svg.appendChild(dotC);
+  const tP=label(svg,"P",0,0,COL.ang),tA=label(svg,"A",0,0),tB=label(svg,"B",0,0),
+        tC=label(svg,"C",0,0),tD=label(svg,"D",0,0);
+  function d(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])/R*5;}
+  // segunda interseccion de la recta P->Far con el circulo (la mas cercana a P)
+  function nearPoint(P,Far){
+    const dx=Far[0]-P[0],dy=Far[1]-P[1];
+    const fx=P[0]-CX,fy=P[1]-CY;
+    const a=dx*dx+dy*dy, b=2*(fx*dx+fy*dy), c=fx*fx+fy*fy-R*R;
+    const disc=b*b-4*a*c; if(disc<0)return Far;
+    const t1=(-b-Math.sqrt(disc))/(2*a), t2=(-b+Math.sqrt(disc))/(2*a);
+    const t=Math.min(t1,t2);                // el menor t = corte mas cercano a P
+    return [P[0]+t*dx, P[1]+t*dy];
+  }
+  function render(){
+    const B=onCircle(angB),D=onCircle(angD);
+    const A=nearPoint(P,B), C=nearPoint(P,D);
+    l1.setAttribute("x1",P[0]);l1.setAttribute("y1",P[1]);l1.setAttribute("x2",B[0]);l1.setAttribute("y2",B[1]);
+    l2.setAttribute("x1",P[0]);l2.setAttribute("y1",P[1]);l2.setAttribute("x2",D[0]);l2.setAttribute("y2",D[1]);
+    pP.set(...P);cB.set(...B);cD.set(...D);
+    dotA.setAttribute("cx",A[0]);dotA.setAttribute("cy",A[1]);
+    dotC.setAttribute("cx",C[0]);dotC.setAttribute("cy",C[1]);
+    [["A",A,tA],["B",B,tB],["C",C,tC],["D",D,tD]].forEach(([k,Q,t])=>{
+      t.setAttribute("x",Q[0]+(Q[0]>CX?13:-13));t.setAttribute("y",Q[1]+(Q[1]>CY?13:-5));});
+    tP.setAttribute("x",P[0]-13);tP.setAttribute("y",P[1]+5);
+    const p1=d(P,A)*d(P,B), p2=d(P,C)*d(P,D);
+    document.getElementById("se-1").textContent=fmt1(p1);
+    document.getElementById("se-2").textContent=fmt1(p2);
+    document.getElementById("se-ok").style.display=Math.abs(p1-p2)<0.5?"flex":"none";
+  }
+  makeDraggable(svg,pP.halo,(x,y)=>{let dx=x-CX,dy=y-CY,dd=Math.hypot(dx,dy);
+    if(dd<R+18){const s=(R+18)/dd;dx*=s;dy*=s;}P=[CX+dx,CY+dy];render();});
+  makeDraggable(svg,cB.halo,(x,y)=>{angB=angOf(x,y);render();});
+  makeDraggable(svg,cD.halo,(x,y)=>{angD=angOf(x,y);render();});
+  render();
+})();
+
+/* ============================================================
+   8. SECANTE Y TANGENTE  (P y B arrastrables; A = corte cercano
+      sobre la recta P-B; T = punto de tangencia calculado)
+   ============================================================ */
+(function(){
+  const svg=document.getElementById("svg-tangente");
+  baseCircle(svg);
+  const lsec=el("line",{stroke:COL.slate,"stroke-width":2}); svg.appendChild(lsec);
+  const ltan=el("line",{stroke:COL.teal,"stroke-width":2.5}); svg.appendChild(ltan);
+  const pP=controlPoint(svg,COL.ang);
+  let P=[28,150];
+  let angB=20;                       // punto lejano de la secante (arrastrable)
+  const cB=controlPoint(svg,COL.arc);
+  const dotA=el("circle",{r:4,fill:COL.slate}); svg.appendChild(dotA);
+  const dotT=el("circle",{r:5,fill:COL.teal}); svg.appendChild(dotT);
+  const tP=label(svg,"P",0,0,COL.ang),tA=label(svg,"A",0,0),tB=label(svg,"B",0,0),tT=label(svg,"T",0,0,COL.teal);
+  function d(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])/R*5;}
+  function nearPoint(P,Far){
+    const dx=Far[0]-P[0],dy=Far[1]-P[1],fx=P[0]-CX,fy=P[1]-CY;
+    const a=dx*dx+dy*dy,b=2*(fx*dx+fy*dy),c=fx*fx+fy*fy-R*R;
+    const disc=b*b-4*a*c; if(disc<0)return Far;
+    const t=Math.min((-b-Math.sqrt(disc))/(2*a),(-b+Math.sqrt(disc))/(2*a));
+    return [P[0]+t*dx,P[1]+t*dy];
+  }
+  function tangPt(P){
+    const dx=P[0]-CX,dy=P[1]-CY,dd=Math.hypot(dx,dy);
+    if(dd<=R)return[CX,CY+R];
+    const base=Math.atan2(dy,dx),off=Math.acos(R/dd),ang=base-off;
+    return[CX+R*Math.cos(ang),CY+R*Math.sin(ang)];
+  }
+  function render(){
+    const B=onCircle(angB), A=nearPoint(P,B), T=tangPt(P);
+    lsec.setAttribute("x1",P[0]);lsec.setAttribute("y1",P[1]);lsec.setAttribute("x2",B[0]);lsec.setAttribute("y2",B[1]);
+    ltan.setAttribute("x1",P[0]);ltan.setAttribute("y1",P[1]);ltan.setAttribute("x2",T[0]);ltan.setAttribute("y2",T[1]);
+    pP.set(...P);cB.set(...B);
+    dotA.setAttribute("cx",A[0]);dotA.setAttribute("cy",A[1]);
+    dotT.setAttribute("cx",T[0]);dotT.setAttribute("cy",T[1]);
+    tP.setAttribute("x",P[0]-13);tP.setAttribute("y",P[1]+5);
+    tA.setAttribute("x",A[0]+(A[0]>CX?13:-13));tA.setAttribute("y",A[1]-6);
+    tB.setAttribute("x",B[0]+(B[0]>CX?13:-13));tB.setAttribute("y",B[1]+5);
+    tT.setAttribute("x",T[0]+(T[0]>CX?13:-13));tT.setAttribute("y",T[1]+16);
+    const pt2=d(P,T)*d(P,T), pab=d(P,A)*d(P,B);
+    document.getElementById("ta-1").textContent=fmt1(pt2);
+    document.getElementById("ta-2").textContent=fmt1(pab);
+    document.getElementById("ta-ok").style.display=Math.abs(pt2-pab)<0.6?"flex":"none";
+  }
+  makeDraggable(svg,pP.halo,(x,y)=>{let dx=x-CX,dy=y-CY,dd=Math.hypot(dx,dy);
+    if(dd<R+20){const s=(R+20)/dd;dx*=s;dy*=s;}P=[CX+dx,CY+dy];render();});
+  makeDraggable(svg,cB.halo,(x,y)=>{angB=angOf(x,y);render();});
+  render();
+})();
+
+/* ============================================================
+   PRÁCTICA  (10 ejercicios generados, cada uno con su figura)
+   ============================================================ */
+(function(){
+  let idx=0, hits=0, current=null;
+  const promptEl=document.getElementById("q-prompt");
+  const input=document.getElementById("q-input");
+  const fb=document.getElementById("q-fb");
+  const count=document.getElementById("q-count");
+  const qsvg=document.getElementById("q-svg");
+  function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+  /* --- geometría local para la mini-figura (centro 120,120 r 88) --- */
+  const QX=120,QY=120,QR=88;
+  function qc(d){const r=d*Math.PI/180;return[QX+QR*Math.cos(r),QY-QR*Math.sin(r)];}
+  function qspan(a,b){let d=(b-a)%360;if(d<0)d+=360;return d;}
+  function qarc(a,b,r=QR){const sw=qspan(a,b);const[x1,y1]=qc(a),[x2,y2]=qpolar(b,r);
+    const lg=sw>180?1:0;return `M ${qpolar(a,r)[0]} ${qpolar(a,r)[1]} A ${r} ${r} 0 ${lg} 0 ${x2} ${y2}`;}
+  function qpolar(d,r=QR){const t=d*Math.PI/180;return[QX+r*Math.cos(t),QY-r*Math.sin(t)];}
+  function qaperture(V,P1,P2,rad){
+    const a1=Math.atan2(-(P1[1]-V[1]),P1[0]-V[0]),a2=Math.atan2(-(P2[1]-V[1]),P2[0]-V[0]);
+    let d=a2-a1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+    const lg=Math.abs(d)>Math.PI?1:0,sw=d>0?0:1;
+    const s=[V[0]+rad*Math.cos(a1),V[1]-rad*Math.sin(a1)],e=[V[0]+rad*Math.cos(a2),V[1]-rad*Math.sin(a2)];
+    return `M ${s[0]} ${s[1]} A ${rad} ${rad} 0 ${lg} ${sw} ${e[0]} ${e[1]}`;
+  }
+  function E(tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);return e;}
+  function clearFig(){while(qsvg.firstChild)qsvg.removeChild(qsvg.firstChild);}
+  function qbase(){qsvg.appendChild(E("circle",{cx:QX,cy:QY,r:QR,fill:"#15202e",stroke:"#46536a","stroke-width":2}));}
+  function qlabel(txt,x,y,color){const t=E("text",{x,y,fill:color||"#cdd3dd","font-size":13,
+    "font-family":"Helvetica Neue,Arial,sans-serif","font-style":"italic","text-anchor":"middle"});
+    t.textContent=txt;qsvg.appendChild(t);return t;}
+  function qtag(txt,x,y,color){const t=E("text",{x,y,fill:color||"#e6b84f","font-size":12,
+    "font-family":"Helvetica Neue,Arial,sans-serif","font-weight":"700","text-anchor":"middle"});
+    t.textContent=txt;qsvg.appendChild(t);return t;}
+  function dot(x,y,color){qsvg.appendChild(E("circle",{cx:x,cy:y,r:4,fill:color||"#c8781e"}));}
+
+  /* --- dibujantes de figura por tipo --- */
+  const C_ARC="#e09a4a", C_ANG="#ff6a55", C_LINE="#8b97aa", C_TAN="#39c4ac";
+
+  function figCentral(arc){clearFig();qbase();
+    const aA=-15,aB=-15+arc;const A=qc(aA),B=qc(aB);
+    qsvg.appendChild(E("path",{d:qarc(aA,aB),fill:"none",stroke:C_ARC,"stroke-width":3.5,"stroke-linecap":"round"}));
+    qsvg.appendChild(E("line",{x1:QX,y1:QY,x2:A[0],y2:A[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("line",{x1:QX,y1:QY,x2:B[0],y2:B[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("path",{d:qaperture([QX,QY],A,B,22),fill:"none",stroke:C_ANG,"stroke-width":2.5}));
+    dot(QX,QY,"#cdd3dd");dot(...A);dot(...B);
+    qlabel("A",A[0]+(A[0]>QX?12:-12),A[1]+4);qlabel("B",B[0]+(B[0]>QX?12:-12),B[1]+4);
+    qlabel("O",QX-11,QY+14,"#9aa3b2");
+    const m=qpolar((aA+aB)/2,QR+16);qtag(arc+"°",m[0],m[1]+4,C_ARC);
+  }
+  function figInscrito(arcVal,angVal,askArc){clearFig();qbase();
+    // arcVal = arco AB que se dibuja; angVal = ángulo inscrito
+    let bb=200+arcVal; if(bb>360)bb-=360;
+    const A=qc(200),B=qc(bb),V=qc((200+bb)/2+180);
+    qsvg.appendChild(E("path",{d:qarc(200,bb),fill:"none",stroke:C_ARC,"stroke-width":3.5,"stroke-linecap":"round"}));
+    qsvg.appendChild(E("line",{x1:V[0],y1:V[1],x2:A[0],y2:A[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("line",{x1:V[0],y1:V[1],x2:B[0],y2:B[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("path",{d:qaperture(V,A,B,20),fill:"none",stroke:C_ANG,"stroke-width":2.5}));
+    dot(...A);dot(...B);dot(V[0],V[1],"#ff6a55");
+    qlabel("A",A[0]-12,A[1]+4);qlabel("B",B[0]+12,B[1]+4);qlabel("V",V[0],V[1]-9,"#ff6a55");
+    const m=qpolar((200+bb)/2,QR+16);
+    // vértice = ángulo, arco = arco; uno de los dos es "?"
+    qtag(askArc?(angVal+"°"):"β=?", V[0]+(V[0]>QX?18:-18), V[1]+14, C_ANG);
+    qtag(askArc?"?":(arcVal+"°"), m[0], m[1]+4, C_ARC);
+  }
+  function figInterior(a,b){clearFig();qbase();
+    // arcos a (AB, frente) y b (CD, espaldas)
+    const A=qc(150),B=qc(150-a),C=qc(330),D=qc(330-b);
+    qsvg.appendChild(E("path",{d:qarc(150-a,150),fill:"none",stroke:C_ARC,"stroke-width":3.5,"stroke-linecap":"round"}));
+    qsvg.appendChild(E("path",{d:qarc(330-b,330),fill:"none",stroke:C_ARC,"stroke-width":3.5,"stroke-linecap":"round"}));
+    qsvg.appendChild(E("line",{x1:A[0],y1:A[1],x2:D[0],y2:D[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("line",{x1:B[0],y1:B[1],x2:C[0],y2:C[1],stroke:C_LINE,"stroke-width":2}));
+    // intersección
+    function it(P1,P2,P3,P4){const[x1,y1]=P1,[x2,y2]=P2,[x3,y3]=P3,[x4,y4]=P4;
+      const dd=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);return[((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4))/dd,
+      ((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4))/dd];}
+    const P=it(A,D,B,C);
+    qsvg.appendChild(E("path",{d:qaperture(P,A,B,16),fill:"none",stroke:C_ANG,"stroke-width":2.5}));
+    dot(P[0],P[1],"#ff6a55");
+    dot(...A);dot(...B);dot(...C);dot(...D);
+    qlabel("A",A[0]-11,A[1]);qlabel("B",B[0]+11,B[1]);qlabel("C",C[0]+11,C[1]+8);qlabel("D",D[0]-11,D[1]+8);
+    const m1=qpolar(150-a/2,QR+15),m2=qpolar(330-b/2,QR+15);
+    qtag(a+"°",m1[0],m1[1],C_ARC);qtag(b+"°",m2[0],m2[1],C_ARC);
+  }
+  function figExterior(f,n){clearFig();qbase();
+    const P=[QX+QR+34,QY];
+    // arco lejano arriba(f) y cercano(n) hacia el lado de P
+    const fa1=180-f/2, fa2=180+f/2;          // arco lejano centrado a la izquierda
+    const na1=-(n/2), na2=(n/2);             // arco cercano centrado a la derecha (lado P)
+    const Bf=qc(fa1),Df=qc(fa2),Cn=qc(na1),An=qc(na2);
+    qsvg.appendChild(E("path",{d:qarc(fa1,fa2),fill:"none",stroke:C_ARC,"stroke-width":3.5,"stroke-linecap":"round"}));
+    qsvg.appendChild(E("path",{d:qarc(na1,na2),fill:"none",stroke:C_ARC,"stroke-width":3.5,"stroke-linecap":"round",opacity:.6}));
+    qsvg.appendChild(E("line",{x1:P[0],y1:P[1],x2:Bf[0],y2:Bf[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("line",{x1:P[0],y1:P[1],x2:Df[0],y2:Df[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("path",{d:qaperture(P,Bf,Df,26),fill:"none",stroke:C_ANG,"stroke-width":2.5}));
+    dot(P[0],P[1],"#ff6a55");
+    qlabel("P",P[0]+11,P[1]+4,"#ff6a55");
+    qtag(f+"°",QX-QR-2,QY-2,C_ARC);qtag(n+"°",QX+QR-14,QY+4,C_ARC);
+  }
+  function figSemi(arc){clearFig();qbase();
+    const aV=270,V=qc(aV);let bb=aV+arc;if(bb>=360)bb-=360;const A=qc(bb);
+    qsvg.appendChild(E("path",{d:qarc(aV,bb),fill:"none",stroke:C_ARC,"stroke-width":3.5,"stroke-linecap":"round"}));
+    qsvg.appendChild(E("line",{x1:V[0]-55,y1:V[1],x2:V[0]+55,y2:V[1],stroke:C_TAN,"stroke-width":2.5}));
+    qsvg.appendChild(E("line",{x1:V[0],y1:V[1],x2:A[0],y2:A[1],stroke:C_LINE,"stroke-width":2}));
+    const tanPt=[A[0]>V[0]?V[0]+32:V[0]-32,V[1]];
+    qsvg.appendChild(E("path",{d:qaperture(V,tanPt,A,22),fill:"none",stroke:C_ANG,"stroke-width":2.5}));
+    dot(V[0],V[1],"#ff6a55");dot(...A);
+    qlabel("V",V[0],V[1]+16,"#ff6a55");qlabel("A",A[0]+(A[0]>QX?12:-12),A[1]+4);
+    const m=qpolar((aV+bb)/2 + (qspan(aV,bb)>180?180:0),QR+14);qtag(arc+"°",m[0],m[1]+4,C_ARC);
+  }
+  function figChords(pa,pb,pc,pd){clearFig();qbase();
+    // dos cuerdas cruzadas; rotulamos los 4 segmentos
+    const A=qc(160),B=qc(350),C=qc(60),D=qc(255);
+    qsvg.appendChild(E("line",{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("line",{x1:C[0],y1:C[1],x2:D[0],y2:D[1],stroke:C_LINE,"stroke-width":2}));
+    function it(P1,P2,P3,P4){const[x1,y1]=P1,[x2,y2]=P2,[x3,y3]=P3,[x4,y4]=P4;
+      const dd=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);return[((x1*y2-y1*x2)*(x3-x4)-(x1-x2)*(x3*y4-y3*x4))/dd,
+      ((x1*y2-y1*x2)*(y3-y4)-(y1-y2)*(x3*y4-y3*x4))/dd];}
+    const P=it(A,B,C,D);dot(P[0],P[1],"#ff6a55");
+    dot(...A);dot(...B);dot(...C);dot(...D);
+    qlabel("A",A[0]-11,A[1]);qlabel("B",B[0]+11,B[1]);qlabel("C",C[0]+11,C[1]-4);qlabel("D",D[0]-7,D[1]+12);
+    function mid(U){return [(U[0]+P[0])/2,(U[1]+P[1])/2];}
+    let m;
+    m=mid(A);qtag(pa,m[0],m[1]-4,"#e6b84f");
+    m=mid(B);qtag(pb,m[0],m[1]-4,"#e6b84f");
+    m=mid(C);qtag(pc,m[0]+8,m[1],"#e6b84f");
+    m=mid(D);qtag(pd,m[0]+8,m[1],"#e6b84f");
+  }
+  function figSecants(pa,pb,pc,pd){clearFig();qbase();
+    const P=[QX-QR-30,QY];
+    const A=qc(158),B=qc(28),C=qc(202),D=qc(-28);
+    qsvg.appendChild(E("line",{x1:P[0],y1:P[1],x2:B[0],y2:B[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("line",{x1:P[0],y1:P[1],x2:D[0],y2:D[1],stroke:C_LINE,"stroke-width":2}));
+    dot(P[0],P[1],"#ff6a55");dot(...A);dot(...B);dot(...C);dot(...D);
+    qlabel("P",P[0]-10,P[1]+4,"#ff6a55");
+    qlabel("A",A[0],A[1]-8);qlabel("B",B[0]+11,B[1]);qlabel("C",C[0],C[1]+13);qlabel("D",D[0]+11,D[1]);
+    qtag(pa,(P[0]+A[0])/2,(P[1]+A[1])/2-6,"#e6b84f");
+    qtag(pb,(A[0]+B[0])/2,(A[1]+B[1])/2-6,"#e6b84f");
+    qtag(pc,(P[0]+C[0])/2,(P[1]+C[1])/2+12,"#e6b84f");
+    qtag(pd,(C[0]+D[0])/2,(C[1]+D[1])/2+12,"#e6b84f");
+  }
+  function figTangent(pt,pa,pb){clearFig();qbase();
+    const P=[QX-QR-30,QY+18];
+    const A=qc(168),B=qc(18),T=qc(232);
+    qsvg.appendChild(E("line",{x1:P[0],y1:P[1],x2:B[0],y2:B[1],stroke:C_LINE,"stroke-width":2}));
+    qsvg.appendChild(E("line",{x1:P[0],y1:P[1],x2:T[0],y2:T[1],stroke:C_TAN,"stroke-width":2.5}));
+    dot(P[0],P[1],"#ff6a55");dot(...A);dot(...B);dot(T[0],T[1],"#39c4ac");
+    qlabel("P",P[0]-10,P[1]+4,"#ff6a55");
+    qlabel("A",A[0],A[1]-8);qlabel("B",B[0]+11,B[1]);qlabel("T",T[0]-6,T[1]+14,"#39c4ac");
+    if(pt!==null)qtag(pt,(P[0]+T[0])/2-8,(P[1]+T[1])/2+4,"#39c4ac");
+    else qtag("?",(P[0]+T[0])/2-8,(P[1]+T[1])/2+4,"#39c4ac");
+    qtag(pa,(P[0]+A[0])/2,(P[1]+A[1])/2-6,"#e6b84f");
+    qtag(pb,(A[0]+B[0])/2+4,(A[1]+B[1])/2-6,"#e6b84f");
+  }
+
+  const generators=[
+    ()=>{const arc=rnd(40,160);return{html:`Un ángulo <b>central</b> abarca un arco de ${arc}°. ¿Cuánto mide el ángulo central?`,ans:arc,tol:0.1,fig:()=>figCentral(arc)};},
+    ()=>{const arc=rnd(40,160);return{html:`Un ángulo <b>inscrito</b> abarca un arco de ${arc}°. ¿Cuánto mide el ángulo inscrito?`,ans:arc/2,tol:0.1,fig:()=>figInscrito(arc,arc/2,false)};},
+    ()=>{const ang=rnd(20,80);return{html:`Un ángulo <b>inscrito</b> mide ${ang}°. ¿Cuánto mide el arco que abarca?`,ans:ang*2,tol:0.1,fig:()=>figInscrito(ang*2,ang,true)};},
+    ()=>{const a=rnd(40,120),b=rnd(20,100);return{html:`Ángulo <b>interior</b>: los arcos opuestos miden ${a}° y ${b}°. ¿Cuánto mide el ángulo?`,ans:(a+b)/2,tol:0.1,fig:()=>figInterior(a,b)};},
+    ()=>{let f=rnd(100,200),n=rnd(20,90);if(n>=f){[f,n]=[n+30,n];}return{html:`Ángulo <b>exterior</b>: arco lejano ${f}°, arco cercano ${n}°. ¿Cuánto mide el ángulo?`,ans:(f-n)/2,tol:0.1,fig:()=>figExterior(f,n)};},
+    ()=>{const arc=rnd(60,160);return{html:`Ángulo <b>semi-inscrito</b> (cuerda y tangente) que encierra un arco de ${arc}°. ¿Cuánto mide?`,ans:arc/2,tol:0.1,fig:()=>figSemi(arc)};},
+    ()=>{const pa=rnd(2,8),pb=rnd(2,8),pc=rnd(2,8);const pd=(pa*pb)/pc;return{html:`<b>Cuerdas</b>: PA=${pa}, PB=${pb}, PC=${pc}. Halla PD.`,ans:pd,tol:0.05,fig:()=>figChords(pa,pb,pc,"?")};},
+    ()=>{const pa=rnd(2,6),pb=rnd(8,14),pc=rnd(2,5);const pd=(pa*pb)/pc;return{html:`<b>Secantes</b> desde P exterior: PA=${pa} (cercano), PB=${pb} (lejano), PC=${pc} (cercano). Halla la secante completa PD.`,ans:pd,tol:0.05,fig:()=>figSecants(pa,pb,pc,"?")};},
+    ()=>{const pt=rnd(4,10),pa=rnd(2,6);const pb=(pt*pt)/pa;return{html:`<b>Secante-tangente</b>: tangente PT=${pt}, parte externa PA=${pa}. Halla la secante completa PB.`,ans:pb,tol:0.05,fig:()=>figTangent(pt,pa,"?")};},
+    ()=>{const pa=rnd(2,4),pb=rnd(10,18);const pt=Math.sqrt(pa*pb);return{html:`<b>Secante-tangente</b>: secante completa PB=${pb}, parte externa PA=${pa}. Halla la tangente PT.`,ans:pt,tol:0.05,fig:()=>figTangent(null,pa,pb)};},
+  ];
+  function load(){
+    current=generators[idx]();
+    promptEl.innerHTML=current.html;
+    input.value="";fb.textContent="";fb.className="fb";
+    count.textContent=`Pregunta ${idx+1} / 10 · Aciertos: ${hits}`;
+    try{current.fig();}catch(e){clearFig();qbase();}
+  }
+  document.getElementById("q-check").onclick=()=>{
+    const v=parseFloat(input.value.replace(",","."));
+    if(isNaN(v)){fb.textContent="Escribe un número";fb.className="fb no";return;}
+    if(Math.abs(v-current.ans)<=Math.max(current.tol,current.ans*0.01+0.05)){
+      if(!current.done){hits++;current.done=true;}
+      fb.textContent="¡Correcto! ✓";fb.className="fb ok";
+      count.textContent=`Pregunta ${idx+1} / 10 · Aciertos: ${hits}`;
+    }else{
+      fb.textContent=`Casi. La respuesta es ${current.ans.toFixed(2).replace(/\.00$/,"")}`;fb.className="fb no";
+    }
+  };
+  input.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("q-check").click();});
+  document.getElementById("q-next").onclick=()=>{idx=(idx+1)%10;load();};
+  load();
+})();
+
+/* ---------- KaTeX render + nav activo ---------- */
+window.addEventListener("DOMContentLoaded",()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}]});
+  }
+});
+// auto-render se ejecuta por defer; reforzamos tras carga total
+window.addEventListener("load",()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}]});
+  }
+  // nav activo por scroll
+  const links=[...document.querySelectorAll("nav.toc a")];
+  const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{
+    if(e.isIntersecting){const id="#"+e.target.id;
+      links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")===id));}});},
+    {rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(s=>s&&obs.observe(s));
+});
+
+</script>
+
+
+</body></html>
